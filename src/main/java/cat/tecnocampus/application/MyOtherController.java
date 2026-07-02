@@ -1,5 +1,6 @@
 package cat.tecnocampus.application;
 
+import cat.tecnocampus.tinySpring.core.annotation.Autowired;
 import cat.tecnocampus.tinySpring.core.annotation.RestController;
 import cat.tecnocampus.tinySpring.mvc.HttpRequest;
 import cat.tecnocampus.tinySpring.mvc.HttpResponse;
@@ -7,12 +8,11 @@ import cat.tecnocampus.tinySpring.mvc.RequestMapping;
 
 import java.util.Map;
 
-import static cat.tecnocampus.application.MyController.getStringAfterLastSlash;
-
 @RestController
-@RequestMapping("second")
-public class MyControllerSecond {
-    private final MyOtherService myService = new MyOtherService();
+@RequestMapping("other")
+public class MyOtherController {
+    @Autowired
+    private MyOtherServiceInterface myService;
 
     @RequestMapping("/second")
     public HttpResponse hello(HttpRequest  request) {
@@ -35,6 +35,14 @@ public class MyControllerSecond {
 
         Map<String, Object> responseBody = Map.of("message", "Hello, World!", "result", result);
         return new HttpResponse(200, responseBody);
+    }
+
+    public static String getStringAfterLastSlash(String input) {
+        int lastIndex = input.lastIndexOf('/');
+        if (lastIndex != -1 && lastIndex < input.length() - 1) {
+            return input.substring(lastIndex + 1);
+        }
+        return "";
     }
 
 }
